@@ -63,3 +63,24 @@ Unreal Engine est le moteur le plus puissant pour la 3D réaliste, et il est gra
 ## Analyse du premier prompt
 
 Claude nous a bien résumé ce qu'est Unreal Engine. L'explication nous indique brièvement ce qu'est Unreal Engine et comment il fonctionne. Elle nous présente aussi ses points forts et ses points faibles. Cependant, Claude ne nous a pas donné assez d'informations sur la façon de programmer un jeu de base. Il n'a pas non plus beaucoup détaillé les concepts.
+
+## Sources retenues pour les notes de cours
+
+Pour élaborer nos notes de cours, nous avons sélectionné plusieurs sources officielles d'Epic Games, chacune apportant une contribution spécifique aux concepts présentés. L'introduction générale sur Unreal Engine s'appuie sur la [documentation officielle d'Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine), la source la plus fiable et la plus à jour sur le moteur. Pour la partie pratique, nous nous sommes inspirés du cours [Your First Hour in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/first-hour-in-unreal-engine), conçu pour les débutants complets. L'ensemble de ces sources a été retenu pour leur fiabilité, leur mise à jour régulière et leur cohérence avec le niveau attendu dans un cours d'introduction à Unreal Engine.
+
+## Documentation officielle d'Unreal Engine
+
+Lien : https://dev.epicgames.com/documentation/en-us/unreal-engine
+
+La documentation officielle d'Unreal Engine est publiée et maintenue par Epic Games, l'entreprise qui développe le moteur. Elle est mise à jour à chaque nouvelle version et couvre maintenant Unreal Engine 5.8. Elle regroupe l'ensemble des informations nécessaires pour utiliser le moteur : l'installation, l'interface de l'éditeur, les concepts de base, la programmation avec les Blueprints et le C++, le rendu graphique, l'animation et les nouveautés de chaque version. La section « Understanding the Basics » s'adresse aux débutants et explique le vocabulaire essentiel du moteur, comme les Actors, les Components, les Levels et les Blueprints. Chaque page renvoie aussi vers des pages plus détaillées, ce qui permet d'approfondir un sujet au besoin.
+
+
+## Cours vidéo : Your First Hour in Unreal Engine
+
+Lien : https://dev.epicgames.com/documentation/en-us/unreal-engine/first-hour-in-unreal-engine
+
+Ce cours vidéo officiel d'Epic Games s'adresse aux débutants complets, même à ceux qui n'ont jamais programmé. En environ une heure, on suit la création d'un petit jeu du début à la fin. Le cours commence par l'installation du moteur et la création d'un projet, puis montre comment se déplacer dans le viewport. On apprend ensuite à créer une lampe de poche pour le joueur, des pièces à ramasser avec les Blueprints, un affichage à l'écran (HUD) et un écran de fin de partie. La dernière étape montre comment exporter le jeu pour le partager. Ce qui est intéressant, c'est que chaque concept est appliqué directement dans un vrai projet, au lieu d'être seulement expliqué en théorie.
+
+## Synthèse
+
+Cette veille technologique nous a permis de mieux comprendre ce qu'est Unreal Engine, son fonctionnement et la façon de l'utiliser pour créer un jeu. Les ressources consultées (réponse d'un LLM, documentation officielle, cours vidéo) nous ont offert un ensemble cohérent d'explications, allant des concepts de base du moteur jusqu'à la création d'un premier jeu. La réponse de Claude nous a donné une vue d'ensemble rapide, et la documentation d'Epic nous a permis de vérifier et d'approfondir les informations. Le cours Your First Hour in Unreal Engine nous a montré concrètement comment programmer un jeu de base.
