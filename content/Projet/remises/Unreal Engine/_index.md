@@ -2,12 +2,14 @@
 title = "Unreal Engine"
 weight = 1
 [params]
-  author = 'Thomas Piquet'
+  author = 'Christian Bostan et Samuel Ringuette'
 +++
 
-> [!info] 
-> Description du projet et de l'equipe.
+> [!info]
+> Présentation du projet Unreal Engine réalisé par notre équipe.
 
-## La hiérarchie mémoire dans les microprocesseur généraliste.
+## Introduction à Unreal Engine
+
+Ce projet présente les notions essentielles d'Unreal Engine.
 
 Par Christian Bostan et Samuel Ringuette.

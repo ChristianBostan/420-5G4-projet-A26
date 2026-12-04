@@ -5,27 +5,34 @@ weight = 3
 
 Votre atelier, avec un éventuelle lien vers un repos git.
 
-Plan pour un laboratoire
+## Plan pour un laboratoire
 
-### Étapes du projet
-- 1. Création du projet
-Guide pour la création du projet
+### 1. Création du projet
 
-- 2. Découverte de l'interface
-Ex: Prendre une photo du Viewport, Details Panel...
+Guide pour la création du projet.
 
-- 3. Exercice d'Actors
-Ex: Ajouter un cube, modifier la rotation, ajouter une lumière sur le cube...
+### 2. Découverte de l'interface
 
-- 4. Créer un blueprint
-Ex: Créer un blueprint qui affiche un message lorsqu'on lance le jeu
+Exemple : prendre une photo du Viewport, Details Panel...
 
-- 5. Utilisation des collisations
-Ex: Créer une collision entre le personnage et un objet créé
+### 3. Exercice d'Actors
 
-- 6. Scène final
-Créer une scène qui respecte ces contraintes
-Ex: Votre scène doit contenir :
+Exemple : ajouter un cube, modifier la rotation, ajouter une lumière sur le cube...
+
+### 4. Créer un blueprint
+
+Exemple : créer un blueprint qui affiche un message lorsqu'on lance le jeu.
+
+### 5. Utilisation des collisations
+
+Exemple : créer une collision entre le personnage et un objet créé.
+
+### 6. Scène final
+
+Créer une scène qui respecte ces contraintes.
+
+Exemple : votre scène doit contenir :
+
 1. Un sol.
 2. Au moins trois Actors différents.
 3. Une lumière.
