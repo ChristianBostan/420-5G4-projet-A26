@@ -14,10 +14,54 @@ Plan pour les notes de cours sur Unreal Engine
 - Comparaison avec les compétiteurs (Unity...)
 
 ### 2. Installation et création d'un projet
-- Guide d'installation (Epic games launcher, Unreal Engine)
-- Explication des modèles de projet
-- Créer le premier projet
-- Explication de la structure des dossiers
+## 1. Installation de l'Epic Games Launcher et d'Unreal Engine
+
+1. Télécharger l'Epic Games Launcher sur le site officiel : https://www.unrealengine.com/download
+2. Ouvrir le Launcher et se connecter ou créer un compte Epic Games.
+3. Dans le Launcher, cliquer sur l'onglet **Unreal Engine** dans le menu de gauche.
+4. Aller dans l'onglet Library (Bibliothèque).
+5. Télécharger la version la plus récente.
+6. Cliquer sur Install, puis choisir le dossier d'installation.
+7. Lorsque l'installation est terminée, lancer le moteur à partir du Launcher Epic Games.
+
+
+## 2. Création d'un premier projet
+
+1. Dans le **Project Browser**, choisir la catégorie **Games**.
+2. Sélectionner le modèle **Third Person**, avec la variante **None**.
+3. Configurer les options du projet (à droite) :
+
+| Option | Choix recommandé | Explication |
+| --- | --- | --- |
+| **Blueprint / C++** | Blueprint | Le langage de départ du projet. On pourra ajouter du C++ plus tard. |
+| **Target Platform** | Desktop | La plateforme visée : ordinateur ou mobile. |
+| **Quality Preset** | Maximum | « Scalable » réduit la qualité graphique pour les ordinateurs moins puissants. |
+| **Starter Content** | Coché | Ajoute des objets, des matériaux et des textures de base. |
+
+4. Choisir l'**emplacement** du projet. Évitez les dossiers synchronisés comme OneDrive.
+5. Donner un **nom** au projet, sans espaces ni accents (ex. : `MonPremierJeu`).
+6. Cliquer sur **Create**.
+
+## 3. Structure d'un projet avec blueprints
+
+```text
+MonPremierJeu/
+├── MonPremierJeu.uproject
+├── Config/
+├── Content/
+├── Saved/
+├── Intermediate/
+└── DerivedDataCache/
+```
+
+| Élément | Rôle |
+| --- | --- |
+| **.uproject** | Fichier principal du projet. Double-cliquer dessus ouvre le projet. |
+| **Config/** | Paramètres du projet (fichiers `.ini`) : contrôles, graphisme, niveau de départ. |
+| **Content/** | Tout le contenu du jeu : niveaux, Blueprints, modèles 3D, textures, sons. C'est ce dossier qu'on voit dans le **Content Browser** de l'éditeur. |
+| **Saved/** | Sauvegardes automatiques, journaux (logs) et fichiers temporaires. |
+| **Intermediate/** | Fichiers temporaires générés pendant la compilation. |
+| **DerivedDataCache/** | Cache des shaders et des ressources, pour accélérer le chargement. |
 
 ### 3. Interface Unreal Engine
 - Explication du Viewport
