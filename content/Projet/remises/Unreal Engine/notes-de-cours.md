@@ -87,23 +87,178 @@ Le panneau **Details** (sous Outliner) affiche les **propriétés de l'Actor sé
 
 Les outils de transformation (situé en haut du Viewport) permettent de **déplacer**, de **tourner** et de **redimensionner** les Actors dans le Viewport. Ils se trouvent en haut à droite du Viewport.
 
-
 ### 4. Concepts fondamentaux d'Unreal Engine
-- Explication des Projects
-- Explication des Levels et Maps
-- Explication des Worlds
-- Explication des Actors
-- Explication des Components
-- Explication des Ticks
-- Explication des assets et des materials
 
-### 5. Introduction au Blueprints
-- Définition
-- Différents types
-- Nodes et connexions
-- Évenements et variables
-- Les conditions
-- Les fonctions
+Avant de commencer à créer un jeu, il est important de comprendre les principaux concepts utilisés dans Unreal Engine.
+
+#### 4.1 Les Projects
+
+Un **Project** représente l'application qu'on développe. Il contient tous les éléments nécessaires à sa création.
+
+Chaque projet possède un fichier `.uproject` qui permet de l'ouvrir dans Unreal Engine.
+
+#### 4.2 Les Levels et Maps
+
+Un **Level**, aussi appelé **Map**, représente l'environnement dans lequel le joueur joue et intéragis avec.
+
+Il contient les différents éléments de la scène, comme :
+- Le sol et les murs.
+- Les personnages.
+- Les lumières.
+- Les objets interactifs.
+- Les caméras.
+
+Un jeu peut contenir plusieurs Levels, par exemple un menu principal, un niveau 1 et un niveau 2.
+
+#### 4.3 Les Worlds
+
+Un **World** représente l'environnement dans lequel les Actors existent et interagissent pendant l'exécution du jeu.
+
+Il contient les Actors du niveau actuellement chargé, ainsi que les informations nécessaires à leur fonctionnement.
+
+#### 4.4 Les Actors
+
+Un **Actor** est un objet qui peut être placé dans un niveau Unreal Engine.
+
+Il peut représenter plusieurs éléments :
+- Un cube ou une sphère.
+- Une lumière.
+- Un personnage.
+- Une caméra.
+- Un objet interactif.
+
+Chaque Actor possède une position, une rotation et une échelle dans le monde 3D.
+
+#### 4.5 Les Components
+
+Un **Component** est un élément qui ajoute des fonctionnalités à un Actor.
+
+Un Actor peut contenir plusieurs Components. Par exemple, un personnage peut posséder :
+
+| Component | Rôle |
+| --- | --- |
+| **Capsule Component** | Gère la collision du personnage. |
+| **Mesh Component** | Affiche le modèle 3D du personnage. |
+| **Camera Component** | Permet de voir le jeu depuis le personnage. |
+| **Character Movement Component** | Gère les déplacements du personnage. |
+
+
+#### 4.6 Les Ticks
+
+Le **Tick** est un événement qui s'exécute à chaque image affichée par le jeu.
+
+Il permet de mettre à jour certaines informations en continu, par exemple :
+- Déplacer un objet progressivement.
+- Modifier une valeur au fil du temps.
+- Vérifier une condition en continu.
+
+Dans un Blueprint, on utilise le noeud `Event Tick` pour exécuter du code à chaque image.
+
+#### 4.7 Les Assets et les Materials
+
+Les **Assets** sont les ressources utilisées dans un projet Unreal Engine. Ils peuvent être des modèles 3D, des textures, des sons, des animations ou des Blueprints.
+
+Les **Materials** permettent de définir l'apparence visuelle d'un objet.
+
+Ils déterminent:
+- Sa couleur.
+- Sa texture.
+- Sa brillance.
+- etc...
+
+Par exemple, on peut créer un Material métallique pour donner l'apparence du métal à un cube.
+
+---
+
+### 5. Introduction aux Blueprints
+
+Les **Blueprints** sont un système de programmation visuelle intégré à Unreal Engine. Ils permettent de créer des fonctionnalités en reliant des blocs appelés **Nodes**, sans devoir écrire directement du code C++.
+
+#### 5.1 Les différents types de Blueprints
+
+Il existe plusieurs types de Blueprints, chacun ayant une utilisation particulière.
+
+| Type | Rôle |
+| --- | --- |
+| **Blueprint Class** | Permet de créer des objets et de définir leur comportement. |
+| **Level Blueprint** | Permet de programmer des événements propres à un niveau. |
+| **Widget Blueprint** | Permet de créer des interfaces utilisateur (menus, boutons, affichage du score). |
+| **Animation Blueprint** | Permet de gérer les animations d'un personnage. |
+
+#### 5.2 Les Nodes et les connexions
+
+Les **Nodes** sont les blocs qui composent un Blueprint. Chaque Node possède un rôle précis.
+
+Ils sont reliés entre eux par des connexions :
+
+- **Fils blancs :** représentent l'ordre d'exécution des actions.
+- **Fils colorés :** transportent des données, comme des nombres, des textes ou des valeurs booléennes.
+
+Exemple d'un Blueprint qui affiche un message au démarrage :
+
+```text
+[ Event BeginPlay ] ──► [ Print String ]
+                              |
+                       "Bonjour !"
+```
+
+#### 5.3 Les événements et les variables
+
+Un **événement** permet de déclencher une action lorsqu'une situation particulière se produit.
+
+Quelques exemples :
+
+| Événement | Fonctionnement |
+| --- | --- |
+| **Event BeginPlay** | Se déclenche lorsque le jeu commence ou lorsque l'Actor entre en jeu. |
+| **Event Tick** | Se déclenche à chaque image. |
+| **On Component Begin Overlap** | Se déclenche lorsqu'un objet entre dans une zone de collision. |
+| **On Component End Overlap** | Se déclenche lorsqu'un objet quitte une zone de collision. |
+
+Une **variable** permet de stocker une information qui peut être utilisée et modifiée pendant le jeu.
+
+Exemples de variables :
+
+| Variable | Type | Exemple |
+| --- | --- | --- |
+| `Points` | Integer | 100 |
+| `NomJoueur` | String | "Joueur1" |
+| `EstVivant` | Boolean | True |
+| `Vitesse` | Float | 600.0 |
+
+#### 5.4 Les conditions
+
+Les conditions permettent d'exécuter différentes actions selon qu'une situation est vraie ou fausse.
+
+Dans Unreal Engine, on utilise notamment le noeud **Branch** pour créer une condition.
+
+Exemple : vérifier si le joueur possède suffisamment de points.
+
+```text
+[ Points >= 100 ]
+        |
+     [ Branch ]
+      /     \
+   True     False
+    |         |
+[ Gagner ] [ Continuer ]
+```
+
+#### 5.5 Les fonctions
+
+Une **fonction** est un ensemble de Nodes regroupés pour effectuer une tâche précise.
+
+Elle permet de réutiliser une logique sans devoir recréer les mêmes Nodes plusieurs fois.
+
+Par exemple, on pourrait créer une fonction appelée `AjouterPoints` qui augmente le score du joueur.
+
+```text
+[ AjouterPoints (Valeur) ]
+             |
+      [ Points + Valeur ]
+             |
+        [ Set Points ]
+```
 
 ### 6. Bases de la programation d'un jeu
 Dans Unreal Engine, on programme avec les **Blueprints** : des **nœuds** reliés par des fils. Les fils blancs indiquent l'ordre d'exécution et les fils de couleur transportent des valeurs. Tout commence par un **événement** (nœud rouge), comme `Event BeginPlay` (au démarrage) ou `Event Tick` (à chaque image).
