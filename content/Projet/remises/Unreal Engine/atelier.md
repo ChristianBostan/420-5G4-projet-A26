@@ -20,24 +20,11 @@ Créez un niveau dans lequel le joueur peut se déplacer librement.
 - Ajoutez un robot dans le niveau.
 - Faites en sorte que le robot suive le joueur.
 
-### Étape 1 : Ouvrir le niveau
-
-1. Dans le Content Browser, ouvrez `Content/ThirdPerson/Lvl_ThirdPerson`.
-2. Cliquez sur **Play** pour vérifier que le personnage se déplace (**W A S D**, souris, **Espace**).
-3. Appuyez sur **Échap** pour revenir à l'éditeur.
-
 ### Étape 2 : Ajouter une lumière sur le personnage
 
 1. Ouvrez `BP_ThirdPersonCharacter`.
 2. Dans **Components**, sélectionnez **FollowCamera**, puis cliquez sur **+ Add → Spot Light**. La lumière devient enfant de la caméra et suivra donc le regard du joueur.
-3. Dans Details, réglez :
-   - **Location** : 0 / 0 / 0
-   - **Intensity** : 5000
-   - **Outer Cone Angle** : 30
-4. **Compile**, **Save**, puis testez avec **Play**.
 
-> [!info]
-> Pour mieux voir l'effet, baissez la lumière du niveau : dans l'**Outliner**, sélectionnez **DirectionalLight** et diminuez son **Intensity**.
 
 ### Étape 3 : Créer le robot
 
@@ -48,7 +35,7 @@ Créez un niveau dans lequel le joueur peut se déplacer librement.
    - **Location** : Z = -90
    - **Rotation** : Z = -90
    - **Anim Class** : `ABP_Unarmed`
-4. Facultatif : dans **Materials**, choisissez un matériau d'une autre couleur pour distinguer le robot du joueur.
+4. Dans **Materials**, choisissez un matériau d'une autre couleur pour distinguer le robot du joueur (example: rouge).
 
 ### Étape 4 : Activer l'intelligence artificielle
 
@@ -57,7 +44,7 @@ Créez un niveau dans lequel le joueur peut se déplacer librement.
    - **AI Controller Class** : `AIController`
    - **Use Controller Rotation Yaw** : décoché
 2. Sélectionnez le component **Character Movement** :
-   - **Max Walk Speed** : 300 (plus lent que le joueur)
+   - **Max Walk Speed** : 610(un peu plus vite que le joueur)
    - **Orient Rotation to Movement** : coché
 
 ### Étape 5 : Faire suivre le joueur
@@ -65,7 +52,7 @@ Créez un niveau dans lequel le joueur peut se déplacer librement.
 Dans l'**Event Graph** de `BP_Enemy` :
 
 1. Depuis **Event BeginPlay**, ajoutez **Set Timer by Event** :
-   - **Time** : 0.5
+   - **Time** : 0.5 (Toutes les 0,5 seconde, le robot recalcule son chemin vers le joueur.)
    - **Looping** : coché
 2. Depuis la broche rouge **Event** du timer, ajoutez **Add Custom Event** et nommez-le `SuivreJoueur`.
 3. Depuis **SuivreJoueur**, ajoutez **AI MoveTo** :
@@ -81,8 +68,6 @@ Dans l'**Event Graph** de `BP_Enemy` :
                      └ Target Actor = Get Player Character
 ```
 
-Toutes les 0,5 seconde, le robot recalcule son chemin vers le joueur.
-
 ### Étape 6 : Ajouter la zone de navigation
 
 Sans zone de navigation (*NavMesh*), l'IA ne sait pas où elle peut marcher.
@@ -92,36 +77,20 @@ Sans zone de navigation (*NavMesh*), l'IA ne sait pas où elle peut marcher.
 3. Appuyez sur **P** dans le Viewport : les zones praticables deviennent **vertes**.
 4. Glissez `BP_Enemy` dans le niveau, sur une zone verte, puis testez avec **Play**.
 
-| Problème | Solution |
-| --- | --- |
-| Le robot ne bouge pas | Vérifiez la zone verte (**P**) et **Auto Possess AI**. |
-| Il glisse sans bouger les jambes | Vérifiez l'**Anim Class** du Mesh. |
-| Il marche de côté | Vérifiez la **Rotation Z = -90** du Mesh. |
-
-## Système de collecte des pièces
-
-Créez un système permettant au joueur de ramasser des pièces lorsqu'il entre en contact avec elles.
-
-- Créez un Blueprint représentant une pièce.
-- Détectez lorsqu'une pièce entre en contact avec le joueur.
-- Faites disparaître la pièce après sa collecte.
-- Ajoutez un compteur permettant de connaître le nombre de pièces ramassées.
-- Faites en sorte que le compteur augmente à chaque collecte.
-
 ### Étape 7 : Créer le matériau doré
 
 1. Créez un dossier `Coin`. Dans ce dossier : **clic droit → Material**, nommez-le `M_Gold` et ouvrez-le.
 2. Maintenez **3** et cliquez dans le graphe pour créer une couleur. Choisissez un jaune doré (R = 1, G = 0.7, B = 0) et reliez-la à **Base Color**.
 3. Maintenez **1** et cliquez pour créer une valeur. Mettez **1** et reliez-la à **Metallic**.
 4. Créez une deuxième valeur à **0.3** et reliez-la à **Roughness**.
-5. **Save**.
+
 
 ### Étape 8 : Créer le Blueprint de la pièce
 
 1. Dans `Coin` : **clic droit → Blueprint Class → Actor**. Nommez-le `BP_Coin`.
 2. **+ Add → Static Mesh**, nommé `CoinMesh` :
    - **Static Mesh** : `Cylinder` (cochez **Show Engine Content** dans les options de la liste au besoin)
-   - **Scale** : 0.5 / 0.5 / 0.1
+   - **Scale** : jouer avec les dimensions jusqu'à ça ressemble à une pièce
    - **Rotation** : X = 90
    - **Materials** : `M_Gold`
    - **Collision Presets** : `NoCollision`
@@ -135,7 +104,6 @@ Créez un système permettant au joueur de ramasser des pièces lorsqu'il entre 
 
 1. Ouvrez `BP_ThirdPersonCharacter`.
 2. Dans **My Blueprint**, cliquez sur **+** à côté de **Variables**. Nommez la variable `Coins`, type **Integer**.
-3. **Compile** et **Save**. La valeur par défaut est 0.
 
 ### Étape 10 : Ramasser la pièce
 
@@ -186,22 +154,12 @@ Dans l'**Event Graph** de `BP_Coin` :
                  [Get Player Controller]
 ```
 
-6. Testez : « Pièces : 0 » s'affiche et augmente à chaque pièce.
-
-## Système de défaite
-
-Le joueur doit perdre lorsqu'il entre en contact avec l'ennemi.
-
-- Détectez le contact entre le joueur et l'ennemi.
-- Créez un écran Game Over.
-- Ajoutez un bouton permettant de recommencer la partie.
 
 ### Étape 13 : Créer l'écran Game Over
 
-1. Créez un dossier `UI`. Dans ce dossier, créez un **Widget Blueprint** nommé `WBP_GameOver`.
+1. Créez un dossier `UI`. Dans ce dossier, créez un **Widget Blueprint** nommé `WBP_EndScreen`.
 2. Dans le **Designer**, ajoutez un **Canvas Panel**, puis :
-   - une **Image** qui couvre tout l'écran (**Anchors** : plein écran, tous les **Offsets** à 0), de couleur noire avec une **Alpha** de 0.7 ;
-   - un **Text** centré : `GAME OVER`, taille 72 ;
+   - un **Text** centré : `GAME OVER`, taille 36 ;
    - un **Button** centré sous le texte, avec un **Text** à l'intérieur : `Recommencer`.
 3. Sélectionnez le **Button**. Dans Details → **Events**, cliquez sur **+** à côté de **On Clicked**.
 4. Dans le **Graph**, construisez :
@@ -216,21 +174,15 @@ Le niveau est rechargé : le joueur, les pièces et le robot reviennent à leur 
 
 ### Étape 14 : Détecter le contact avec le robot
 
-1. Ouvrez `BP_Enemy` et ajoutez **+ Add → Sphere Collision** :
-   - **Sphere Radius** : 70
-   - **Collision Presets** : `OverlapAllDynamic`
-
-> [!info]
-> On ajoute une sphère parce que les capsules du joueur et du robot se **bloquent** entre elles : elles ne déclenchent pas d'événement de chevauchement (*Overlap*).
-
-2. Sélectionnez cette **Sphere**, puis ajoutez l'événement **On Component Begin Overlap**.
+1. Ouvrez `BP_Enemy` et cliquez sur **Capsule component** :
+2. Dans le menu détail de droite allez jusqu'aux évents et rajouter le On Component Begin Overlap
 3. Construisez la logique suivante :
 
 ```text
-[On Component Begin Overlap (Sphere)]
+[On Component Begin Overlap (CapsuleComponent)]
     │ Other Actor
     ▼
-[Cast To BP_ThirdPersonCharacter] ──► [Do Once] ──► [Create Widget (WBP_GameOver)] ──► [Add to Viewport]
+[Cast To BP_ThirdPersonCharacter] ──► [Do Once] ──► [Create Widget (WBP_EndScreen)] ──► [Add to Viewport]
                                                                                             │
     ┌───────────────────────────────────────────────────────────────────────────────────────┘
     ▼
@@ -241,23 +193,11 @@ Le niveau est rechargé : le joueur, les pièces et le robot reviennent à leur 
    - **Do Once** empêche l'écran de s'afficher plusieurs fois.
    - **Set Game Paused** arrête le robot et le joueur.
 
-4. **Compile**, **Save**, puis testez : laissez le robot vous toucher. L'écran Game Over doit apparaître, et le bouton doit relancer la partie.
-
-## Système de victoire
-
-Le joueur doit gagner lorsqu'il réussit à collecter 20 pièces.
-
-- Vérifiez régulièrement le nombre de pièces collectées.
-- Détectez lorsque le joueur atteint 20 pièces.
-- Créez un écran de victoire.
-- Affichez un message de félicitations.
-- Ajoutez un bouton permettant de recommencer la partie.
 
 ### Étape 15 : Créer l'écran de victoire
 
-1. Dans le Content Browser, faites un **clic droit** sur `WBP_GameOver` → **Duplicate**. Nommez la copie `WBP_Victory`.
-2. Ouvrez-la et modifiez le texte : `Félicitations ! Vous avez collecté 20 pièces !`
-3. Changez la couleur du texte (par exemple en vert ou en doré).
+1. Dans le Content Browser, faites un **clic droit** sur `WBP_EndScreen` → **Duplicate**. Nommez la copie `WBP_Victory`.
+2. Ouvrez-la et modifiez le texte : `Bien joué, vous avez gagné`
 
 Le bouton **Recommencer** fonctionne déjà, puisque sa logique a été copiée avec le widget.
 
@@ -281,10 +221,6 @@ La vérification se fait **à chaque collecte**. C'est le seul moment où le nom
    - Sur la sortie **True**, refaites la même chaîne qu'à l'étape 14, avec `WBP_Victory`.
    - Reliez la fin de la chaîne **True** et la sortie **False** au **Destroy Actor**.
 
-3. **Compile**, **Save**, puis testez en collectant les 20 pièces.
-
-> [!info]
-> Pour tester plus vite, mettez temporairement la valeur du nœud **>=** à 3, puis remettez-la à 20.
 
 ## Résultat attendu
 
@@ -298,9 +234,3 @@ La vérification se fait **à chaque collecte**. C'est le seul moment où le nom
 - Un écran Game Over.
 - Un écran de victoire après la collecte de 20 pièces.
 - Des boutons permettant de recommencer la partie.
-
-## Pour aller plus loin
-
-- Ajoutez un son avec **Play Sound 2D** lorsqu'une pièce est ramassée.
-- Augmentez la vitesse du robot chaque fois que le joueur ramasse 5 pièces.
-- Affichez le nombre de pièces restantes : `Pièces : {Coins} / 20`.
