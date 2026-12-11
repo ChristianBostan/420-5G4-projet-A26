@@ -3,39 +3,59 @@ title = "Atelier Unreal Engine"
 weight = 3
 +++
 
-Votre atelier, avec un éventuelle lien vers un repos git.
+## Atelier Unreal Engine – Robot et collecte de pièces
 
-## Plan pour un laboratoire
+## Objectif de l'atelier
 
-### 1. Création du projet
+Dans cet atelier, vous devez créer un petit jeu avec Unreal Engine 5.
 
-Guide pour la création du projet.
+Le joueur doit collecter 20 pièces pendant qu'il évite un ennemi qui le poursuit.
 
-### 2. Découverte de l'interface
+## Préparation du niveau
 
-Exemple : prendre une photo du Viewport, Details Panel...
+Créez un niveau dans lequel le joueur peut se déplacer librement.
 
-### 3. Exercice d'Actors
+- Ajoutez une lumière sur le personnage principal.
+- Ajoutez un robot dans le niveau.
+- Faites en sorte que le robot suive le joueur.
 
-Exemple : ajouter un cube, modifier la rotation, ajouter une lumière sur le cube...
+## Système de collecte des pièces
 
-### 4. Créer un blueprint
+Créez un système permettant au joueur de ramasser des pièces lorsqu'il entre en contact avec elles.
 
-Exemple : créer un blueprint qui affiche un message lorsqu'on lance le jeu.
+- Créez un Blueprint représentant une pièce.
+- Détectez lorsqu'une pièce entre en contact avec le joueur.
+- Faites disparaître la pièce après sa collecte.
+- Ajoutez un compteur permettant de connaître le nombre de pièces ramassées.
+- Faites en sorte que le compteur augmente à chaque collecte.
 
-### 5. Utilisation des collisations
+## Système de défaite
 
-Exemple : créer une collision entre le personnage et un objet créé.
+Le joueur doit perdre lorsqu'il entre en contact avec l'ennemi.
 
-### 6. Scène final
+- Détectez le contact entre le joueur et l'ennemi.
+- Créez un écran Game Over.
+- Ajoutez un bouton permettant de recommencer la partie.
 
-Créer une scène qui respecte ces contraintes.
+## Système de victoire
 
-Exemple : votre scène doit contenir :
+Le joueur doit gagner lorsqu'il réussit à collecter 20 pièces.
 
-1. Un sol.
-2. Au moins trois Actors différents.
-3. Une lumière.
-4. Un Blueprint qui affiche un message au démarrage.
-5. Un objet avec une zone de collision.
-6. Un message qui apparaît lorsque le joueur touche cet objet.
+- Vérifiez régulièrement le nombre de pièces collectées.
+- Détectez lorsque le joueur atteint 20 pièces.
+- Créez un écran de victoire.
+- Affichez un message de félicitations.
+- Ajoutez un bouton permettant de recommencer la partie.
+
+## Résultat attendu
+
+À la fin de l'atelier, vous devez avoir créé un jeu fonctionnel comprenant :
+
+- Un personnage contrôlable.
+- Un robot qui suit le joueur.
+- Un système de collecte de pièces.
+- Un compteur de pièces.
+- Un ennemi qui peut faire perdre le joueur.
+- Un écran Game Over.
+- Un écran de victoire après la collecte de 20 pièces.
+- Des boutons permettant de recommencer la partie.
