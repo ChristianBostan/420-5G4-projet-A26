@@ -60,13 +60,7 @@ Dans l'**Event Graph** de `BP_Enemy` :
    - **Target Actor** : `Get Player Character`
    - **Acceptance Radius** : 50
 
-```text
-[Event BeginPlay] ──► [Set Timer by Event (0.5 s, Looping)]
-                              ▲ Event
-[SuivreJoueur] ──► [AI MoveTo]
-                     ├ Pawn = Self
-                     └ Target Actor = Get Player Character
-```
+![Programation de l'ennemi](EnnemiMouvement.png)
 
 ### Étape 6 : Ajouter la zone de navigation
 
@@ -115,11 +109,7 @@ Dans l'**Event Graph** de `BP_Coin` :
 4. Depuis **As BP Third Person Character**, ajoutez **Set Coins** et reliez le résultat de l'addition à son entrée **Coins**.
 5. Après **Set Coins**, ajoutez **Destroy Actor** (Target = self).
 
-```text
-[On Component Begin Overlap] ──► [Cast To BP_ThirdPersonCharacter] ──► [Set Coins] ──► [Destroy Actor]
-                                                       │                     ▲
-                                                       └──► [Get Coins] ──► [+ 1]
-```
+![Coin programmation](coinFinal.png)
 
 > [!info]
 > Un fil va toujours d'une **sortie** (à droite d'un nœud) vers une **entrée** (à gauche). Pour supprimer un fil, maintenez **Alt** et cliquez sur une de ses broches.
@@ -135,6 +125,10 @@ Dans l'**Event Graph** de `BP_Coin` :
 1. Dans `Coin` : **clic droit → User Interface → Widget Blueprint → User Widget**. Nommez-le `WBP_HUD`.
 2. Dans la **Palette**, glissez un **Canvas Panel**, puis un **Text** à l'intérieur.
 3. Placez le texte en haut à gauche, avec **Anchors** en haut à gauche et **Font Size** à 32.
+
+![Interface widget](InterfaceWidget.png)
+
+
 4. À côté de la propriété **Text**, cliquez sur **Bind → Create Binding** et construisez :
 
 ```text
@@ -164,11 +158,7 @@ Dans l'**Event Graph** de `BP_Coin` :
 3. Sélectionnez le **Button**. Dans Details → **Events**, cliquez sur **+** à côté de **On Clicked**.
 4. Dans le **Graph**, construisez :
 
-```text
-[On Clicked (Button)] ──► [Open Level (by Name)]
-                              ▲ Level Name
-                     [Get Current Level Name]
-```
+![Programmation bouton](BoutonWidget.png)
 
 Le niveau est rechargé : le joueur, les pièces et le robot reviennent à leur état de départ.
 
@@ -178,16 +168,7 @@ Le niveau est rechargé : le joueur, les pièces et le robot reviennent à leur 
 2. Dans le menu détail de droite allez jusqu'aux évents et rajouter le On Component Begin Overlap
 3. Construisez la logique suivante :
 
-```text
-[On Component Begin Overlap (CapsuleComponent)]
-    │ Other Actor
-    ▼
-[Cast To BP_ThirdPersonCharacter] ──► [Do Once] ──► [Create Widget (WBP_EndScreen)] ──► [Add to Viewport]
-                                                                                            │
-    ┌───────────────────────────────────────────────────────────────────────────────────────┘
-    ▼
-[Set Show Mouse Cursor (true)] ──► [Set Input Mode UI Only] ──► [Set Game Paused (true)]
-```
+![Ennemi contact](EnnemiContact.png)
 
    - Pour **Create Widget**, **Set Show Mouse Cursor** et **Set Input Mode UI Only**, branchez **Get Player Controller** sur *Owning Player*, *Target* ou *Player Controller*.
    - **Do Once** empêche l'écran de s'afficher plusieurs fois.
